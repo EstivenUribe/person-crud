@@ -8,6 +8,7 @@ import lombok.Data;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Data
 public class AddressDTO {
+
     private Long id;
     private String street;
     private String city;

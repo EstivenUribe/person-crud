@@ -31,6 +31,17 @@ public class Person {
     @Column(name = "email", nullable = false, unique = true, length = 160)
     private String email;
 
+    @NotBlank(message = "Número de cédula es obligatoria")
+    @Size(min = 5, max = 11, message = "El número de la cédula debe tener entre 5 y 11 caracteres")
+    @Column(name = "dni", nullable = false, unique = true, length = 12)
+    private String dni;
+
+    @NotBlank(message = "Digitar el genero es obligatorio")
+    @Size(min = 1, max = 1, message = "El genero es masculino (m) o femenino (f)")
+    @Column(name = "gender", nullable = false, length = 1)
+    private String gender;
+
+
     @OneToOne(optional = true, fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 // optional = true → 0..1
     @JoinColumn(name = "address_id", referencedColumnName = "id")

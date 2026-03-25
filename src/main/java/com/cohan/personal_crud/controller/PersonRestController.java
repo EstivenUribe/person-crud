@@ -26,7 +26,6 @@ public class PersonRestController {
         this.personService = personService;
     }
 
-    // Debo de tener un manejador de errores
     @GetMapping(produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
     public ResponseEntity<List<PersonDTO>> getAllPersons() {
         logger.debug("GET /persons ");

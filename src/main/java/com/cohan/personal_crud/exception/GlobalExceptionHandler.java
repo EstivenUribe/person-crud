@@ -41,7 +41,8 @@ public class GlobalExceptionHandler {
     }
 
     // Maneja excepciones en tiempo de ejecución personalizadas
-    @ExceptionHandler({EmailAlreadyExistsException.class, PersonNotFoundException.class})
+    @ExceptionHandler({EmailAlreadyExistsException.class, PersonNotFoundException.class, GenderinvalidateException.class,
+            DniAlreadyExistsException.class})
     public ResponseEntity<Map<String, String>> handleRuntimeException(RuntimeException ex) {
         Map<String, String> response = new HashMap<>();
         response.put("error", ex.getMessage());

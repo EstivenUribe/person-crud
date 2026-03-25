@@ -4,7 +4,9 @@ import com.cohan.personal_crud.domain.Address;
 import com.cohan.personal_crud.domain.Person;
 import com.cohan.personal_crud.dto.AddressDTO;
 import com.cohan.personal_crud.dto.PersonDTO;
+import com.cohan.personal_crud.exception.DniAlreadyExistsException;
 import com.cohan.personal_crud.exception.EmailAlreadyExistsException;
+import com.cohan.personal_crud.exception.GenderinvalidateException;
 import com.cohan.personal_crud.exception.PersonNotFoundException;
 import com.cohan.personal_crud.repository.PersonRepository;
 import org.slf4j.Logger;
@@ -52,6 +54,12 @@ public class PersonServiceImpl implements IPersonService {
         if (personRepository.existsByEmailIgnoreCase(personDTO.getEmail())) {
             throw new EmailAlreadyExistsException(personDTO.getEmail());
         }
+        if (personRepository.existsByDni(personDTO.getDni())) {
+            throw new DniAlreadyExistsException(personDTO.getDni());
+        }
+        if (!personDTO.getGender().equalsIgnoreCase("M") && !personDTO.getGender().equalsIgnoreCase("F") ) {
+            throw new GenderinvalidateException(personDTO.getGender());
+        }
         Person person = convertPersonDTOToPerson(personDTO);
         person = personRepository.save(person);
         return convertPersonToPersonDTO(person);
@@ -68,6 +76,8 @@ public class PersonServiceImpl implements IPersonService {
         updatedPerson.setFirstName(personDTO.getFirstName());
         updatedPerson.setLastName(personDTO.getLastName());
         updatedPerson.setEmail(personDTO.getEmail());
+        updatedPerson.setGender(personDTO.getGender());
+        updatedPerson.setDni(personDTO.getDni());
         if (personDTO.getAddress() != null) {
             updatedPerson.setAddress(convertAddressDTOToAddress(personDTO.getAddress()));
         }
@@ -104,6 +114,8 @@ public class PersonServiceImpl implements IPersonService {
         dto.setFirstName(person.getFirstName());
         dto.setLastName(person.getLastName());
         dto.setEmail(person.getEmail());
+        dto.setDni(person.getDni());
+        dto.setGender(person.getGender());
         if (person.getAddress() != null) {
             dto.setAddress(convertAddressToAddressDTO(person.getAddress()));
         }
@@ -125,6 +137,8 @@ public class PersonServiceImpl implements IPersonService {
         person.setFirstName(personDTO.getFirstName());
         person.setLastName(personDTO.getLastName());
         person.setEmail(personDTO.getEmail());
+        person.setDni(personDTO.getDni());
+        person.setGender(personDTO.getGender());
         if (personDTO.getAddress() != null) {
             person.setAddress(convertAddressDTOToAddress(personDTO.getAddress()));
         }
